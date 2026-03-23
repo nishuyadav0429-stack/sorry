@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+transition:1s;
+}
+
+/* intro */
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:red;
+font-size:25px;
+animation: blink 1s infinite;
+}
+
+@keyframes blink {
+50% {opacity:0;}
+}
+
+/* main */
+#main{display:none;}
+
+img{
+width:220px;
+border-radius:20px;
+box-shadow:0 0 30px pink;
+animation: zoom 3s infinite alternate;
+}
+
+@keyframes zoom {
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+margin:10px;
+}
+
+#yes{background:red;color:white;}
+#no{background:gray;color:white;position:absolute;}
+
+.heart{
+position:absolute;
+font-size:30px;
+}
+
+/* flash text */
+#flash{
+position:fixed;
+top:10%;
+width:100%;
+font-size:30px;
+color:pink;
+animation: flash 1s infinite;
+}
+
+@keyframes flash{
+50%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+⚠ SYSTEM HACKED ⚠<br>
+Loading your memories...
+</div>
+
+<div id="flash">I MISS YOU 💔</div>
+
+<div id="main">
+
+<h1>I'm Sorry 😭💖</h1>
+
+<p id="text"></p>
+
+<img id="slide" src="1.jpg">
+
+<br>
+
+<button id="yes" onclick="accept()">Yes ❤️</button>
+<button id="no" onmouseover="run()">No 😒</button>
+
+</div>
+
+<!-- music -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- voice -->
+<audio id="voice">
+  <source src="voice.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// intro
+setTimeout(()=>{
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+},3000);
+
+// ✅ MUSIC FIX (IMPORTANT)
+let started=false;
+document.addEventListener("click", function(){
+if(!started){
+document.getElementById("music").play();
+started=true;
+}
+});
+
+// voice after 6 sec
+setTimeout(()=>{
+document.getElementById("voice").play();
+},6000);
+
+// typing
+let msg="Mujhse galti ho gayi 😔 Tum meri life ho... Please mujhe maaf kar do 🥺 I Love You 💖";
+let i=0;
+function type(){
+if(i<msg.length){
+document.getElementById("text").innerHTML+=msg[i];
+i++;
+setTimeout(type,40);
+}}
+type();
+
+// slideshow
+let photos=["1.jpg","2.jpg","3.jpg"];
+let index=0;
+setInterval(()=>{
+index=(index+1)%photos.length;
+document.getElementById("slide").src=photos[index];
+},2000);
+
+// background color change
+setInterval(()=>{
+document.body.style.background=
+`linear-gradient(${Math.random()*360}deg, black, pink)`;
+},2000);
+
+// no button run
+function run(){
+let btn=document.getElementById("no");
+btn.style.left=Math.random()*90+"vw";
+btn.style.top=Math.random()*90+"vh";
+btn.innerText="Mat dabao 😭";
+}
+
+// YES click
+function accept(){
+
+// screen shake
+for(let i=0;i<10;i++){
+setTimeout(()=>{
+document.body.style.transform=`translate(${Math.random()*10-5}px, ${Math.random()*10-5}px)`;
+},i*50);
+}
+
+setTimeout(()=>{
+document.body.style.transform="none";
+},600);
+
+// whatsapp chat
+document.body.innerHTML=`
+<h2>WhatsApp Chat 💬</h2>
+<p>Me: Sorry yaar 😔</p>
+<p>Me: Please baat karo 💔</p>
+<p>Me: Ignore mat karo 😭</p>
+<p>Me: I really love you 💖</p>
+<p>Me: Tum hi ho meri duniya 🥺</p>
+
+<button onclick="finalLove()">Reply ❤️</button>
+`;
+}
+
+// final love
+function finalLove(){
+document.body.innerHTML=`
+<h1>I LOVE YOU FOREVER 💖</h1>
+<h2>Please kabhi mat jaana 🥺</h2>
+`;
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.top="0";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),3000);
+},200);
+}
+
+</script>
+
+</body>
+</html>
